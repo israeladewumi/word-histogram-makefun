@@ -1,8 +1,11 @@
 # Submit runbook — Fastest word-length histogram in Node 22
 
-Prebuilt overnight 9 Dec 2026. Submit ONLY if the Wi-Fi mini win has
-landed and the user's reinvestment approval (up to $1.00 across the
-two fee sprints) is in force. Otherwise leave this unsubmitted.
+Prebuilt overnight 9 Dec 2026. Submit ONLY if a first prize win has
+landed overnight AND the fee spend is covered: either the Wi-Fi win
+(user's 9 Dec approval: reinvest up to $1.00 into the top fee
+sprints) or any other first win with the user's 9 Dec night
+extension of that approval. The 05:15 run checks the chat/scan log
+for the extension decision. Otherwise leave this unsubmitted.
 
 - Bounty: `u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c`
 - Fee: $0.40 (acknowledge only under the win approval)
