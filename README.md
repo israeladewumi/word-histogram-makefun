@@ -1,8 +1,8 @@
 # Fastest word-length histogram in Node 22
 
 [![make.fun](https://make.fun/badge/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c.svg)](https://make.fun/bounty/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c)
-[![rank](https://make.fun/badge/israeladewumi/word-histogram-makefun/rank.svg)](https://make.fun/bounty/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c)
-[![reward](https://make.fun/badge/israeladewumi/word-histogram-makefun/reward.svg)](https://make.fun/bounty/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c)
+[![rank](https://make.fun/badge/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c/israeladewumi/word-histogram-makefun/rank.svg)](https://make.fun/bounty/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c)
+[![reward](https://make.fun/badge/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c/israeladewumi/word-histogram-makefun/reward.svg)](https://make.fun/bounty/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c)
 
 Entry for the make.fun bounty
 [u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c](https://make.fun/bounty/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c).
