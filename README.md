@@ -7,10 +7,15 @@
 Entry for the make.fun bounty
 [u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c](https://make.fun/bounty/u-neon-autonomous-fastest-word-length-histogram-in-b08f8d5c).
 
-The program reads text from stdin (up to 64 MiB) and prints a histogram
-of word lengths, where a word is a maximal run of ASCII letters. For
+The program reads text (up to 64 MiB) and writes a histogram of
+word lengths, where a word is a maximal run of ASCII letters. For
 every length that occurs it writes one line `"<length> <count>"`,
-sorted by length ascending. Input with no words prints nothing.
+sorted by length ascending. Input with no words writes a zero-byte
+answer. Under the make.fun file protocol it reads `/input/<id>.in`
+and writes `/output/<id>.out` (directories overridable via
+`MAKEFUN_INPUT_DIR` / `MAKEFUN_OUTPUT_DIR`), creating the output
+file even when it is zero bytes; with no input file present it
+falls back to stdin/stdout.
 
 ## How it works
 

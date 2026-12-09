@@ -1,14 +1,40 @@
 'use strict';
 // Word-length histogram, Node 22, standard library only.
 //
-// Reads all of stdin (up to 64 MiB) in one read, counts words by length
-// where a word is a maximal run of ASCII letters (A-Z, a-z), and writes
-// one line per occurring length: "<length> <count>", ascending. Input
-// with no words produces no output at all.
+// Reads one text input (up to 64 MiB), counts words by length where
+// a word is a maximal run of ASCII letters (A-Z, a-z), and writes
+// one line per occurring length: "<length> <count>", ascending.
+// Input with no words produces a zero-byte answer.
+//
+// Input/output follow the make.fun file protocol: when an input
+// directory (MAKEFUN_INPUT_DIR, default /input) holds a `<id>.in`
+// file, that file is the input and the answer goes to
+// MAKEFUN_OUTPUT_DIR/<id>.out (default /output), created even when
+// it is zero bytes. Otherwise the program reads stdin and writes
+// stdout, which keeps local test harnesses working unchanged.
 
 const fs = require('node:fs');
+const path = require('node:path');
 
-const buf = fs.readFileSync(0);
+function acquireInput() {
+  const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+  let names = null;
+  try { names = fs.readdirSync(inDir); } catch { names = null; }
+  if (names !== null) {
+    const ins = names.filter((x) => x.endsWith('.in')).sort();
+    if (ins.length > 0) {
+      const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+      return {
+        buf: fs.readFileSync(path.join(inDir, ins[0])),
+        outPath: path.join(outDir, ins[0].slice(0, -3) + '.out'),
+      };
+    }
+  }
+  return { buf: fs.readFileSync(0), outPath: null };
+}
+
+const acquired = acquireInput();
+const buf = acquired.buf;
 const n = buf.length;
 
 // Letter classification table for the byte tail: 1 for A-Z and a-z.
@@ -138,4 +164,10 @@ if (overflow.size !== 0) {
   const lens = [...overflow.keys()].sort((a, b) => a - b);
   for (const len of lens) out += len + ' ' + overflow.get(len) + '\n';
 }
-if (out.length !== 0) fs.writeSync(1, out);
+if (acquired.outPath !== null) {
+  // File protocol: the .out file must exist even when the answer is
+  // zero bytes (input with no words), so the write is unconditional.
+  fs.writeFileSync(acquired.outPath, out);
+} else if (out.length !== 0) {
+  fs.writeSync(1, out);
+}

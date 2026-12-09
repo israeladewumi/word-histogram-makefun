@@ -58,7 +58,13 @@ add('separator exactly at block edge', 'a'.repeat(32) + ' ' + 'b'.repeat(32));
 add('alternating letter separator x1000', 'a '.repeat(1000));
 add('long separator run then word', ' '.repeat(10000) + 'end');
 
-// Random fuzz cases at several sizes, full byte range.
+// Kit public examples (ex1/ex2/ex3-brief), scored by the reference.
+add('kit ex1-brief', 'Hello, world! AB\n');
+add('kit ex2-brief', 'a1bb 333 cccc\n');
+add('kit ex3-brief', '12345 !?\n');
+add('utf8 multibyte separators', Buffer.from('café naïve über\n', 'utf8'));
+add('word at file start and end, no newline', 'start middle end');
+add('single word 100000 letters', 'w'.repeat(100000));
 for (const size of [17, 100, 1000, 65536, 300000]) {
   const b = Buffer.alloc(size);
   for (let i = 0; i < size; i++) b[i] = Math.floor(rnd() * 256);
@@ -84,4 +90,42 @@ for (const [name, buf] of cases) {
   }
 }
 console.log('histogram correctness: ' + passed + '/' + cases.length + ' passed');
+
+// File-protocol cases: the grader runs the entry with an input
+// directory holding <id>.in and expects <id>.out written (created
+// even when zero bytes), stdin empty and stdout ignored.
+const os = require('node:os');
+function runEntryFileMode(buf) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hist-file-'));
+  const inDir = path.join(dir, 'input');
+  const outDir = path.join(dir, 'output');
+  fs.mkdirSync(inDir); fs.mkdirSync(outDir);
+  fs.writeFileSync(path.join(inDir, 'case1.in'), buf);
+  const r = spawnSync(process.execPath, [ENTRY], {
+    input: Buffer.alloc(0),
+    env: { ...process.env, MAKEFUN_INPUT_DIR: inDir, MAKEFUN_OUTPUT_DIR: outDir },
+    maxBuffer: 64 * 1024 * 1024,
+  });
+  if (r.status !== 0) throw new Error('entry exited ' + r.status + ': ' + r.stderr);
+  const outPath = path.join(outDir, 'case1.out');
+  if (!fs.existsSync(outPath)) throw new Error('no case1.out written');
+  return fs.readFileSync(outPath);
+}
+let filePassed = 0;
+const fileCases = [
+  ['file mode kit ex1', Buffer.from('Hello, world! AB\n', 'latin1'), Buffer.from('2 1\n5 2\n', 'latin1')],
+  ['file mode kit ex2', Buffer.from('a1bb 333 cccc\n', 'latin1'), Buffer.from('1 1\n2 1\n4 1\n', 'latin1')],
+  ['file mode no words zero-byte out', Buffer.from('12345 !?\n', 'latin1'), Buffer.alloc(0)],
+  ['file mode empty input zero-byte out', Buffer.alloc(0), Buffer.alloc(0)],
+];
+for (const [name, buf, want] of fileCases) {
+  const got = runEntryFileMode(buf);
+  if (got.equals(want)) { filePassed++; } else {
+    failures.push(name);
+    console.log('FAIL: ' + name);
+    console.log('  want: ' + JSON.stringify(want.toString('latin1')));
+    console.log('  got:  ' + JSON.stringify(got.toString('latin1')));
+  }
+}
+console.log('histogram file protocol: ' + filePassed + '/' + fileCases.length + ' passed');
 if (failures.length) process.exit(1);
